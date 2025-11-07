@@ -1,0 +1,60 @@
+<section class="min-h-screen px-6 py-14" style="background: var(--app-background)">
+  <div class="mx-auto w-full max-w-2xl">
+    <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-900/90 to-zinc-950/90 backdrop-blur-xl p-8 shadow-2xl shadow-black/50">
+      <h2 class="mb-6 text-xl font-semibold text-white">Edit Profile</h2>
+
+        @if (errorMessage()) {
+          <div class="mb-4 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">{{ errorMessage() }}</div>
+        }
+      
+
+      <div class="w-full mb-6 overflow-hidden rounded-lg relative h-72 group">
+        <img
+          [src]="previewUrl() || (form.get('imgProfile')?.value || '/assets/avatar.png')"
+          class="object-cover w-full h-full border border-white/10 shadow-md transition-transform duration-500 ease-out will-change-transform group-hover:scale-95"
+          alt="Avatar"
+          decoding="async"
+        />
+        <label class="absolute bottom-3 right-3 cursor-pointer rounded-md border border-white/10 bg-zinc-900/70 px-4 py-2 text-sm text-zinc-200 backdrop-blur hover:bg-zinc-800/70 transition">
+          <input type="file" accept="image/*" class="hidden" (change)="onFileSelected($any($event.target).files?.[0] ?? null)" />
+          Change Photo
+        </label>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <label class="space-y-1">
+            <span class="text-xs font-medium text-zinc-400">Full name</span>
+            <input placeholder="e.g. Abdo Kandel" formControlName="name"
+              class="w-full rounded-md bg-zinc-900/60 border border-white/10 px-3 py-2 text-zinc-100 placeholder:text-zinc-500 shadow-inner shadow-black/40 focus:outline-none focus:ring-2 focus:ring-zinc-500/40 focus:border-white/20" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-xs font-medium text-zinc-400">Email</span>
+            <input type="email" placeholder="name@example.com" formControlName="email"
+              class="w-full rounded-md bg-zinc-900/60 border border-white/10 px-3 py-2 text-zinc-100 placeholder:text-zinc-500 shadow-inner shadow-black/40 focus:outline-none focus:ring-2 focus:ring-zinc-500/40 focus:border-white/20" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-xs font-medium text-zinc-400">Username</span>
+            <input placeholder="username" formControlName="username"
+              class="w-full rounded-md bg-zinc-900/60 border border-white/10 px-3 py-2 text-zinc-100 placeholder:text-zinc-500 shadow-inner shadow-black/40 focus:outline-none focus:ring-2 focus:ring-zinc-500/40 focus:border-white/20" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-xs font-medium text-zinc-400">Nickname</span>
+            <input placeholder="nickname" formControlName="nickname"
+              class="w-full rounded-md bg-zinc-900/60 border border-white/10 px-3 py-2 text-zinc-100 placeholder:text-zinc-500 shadow-inner shadow-black/40 focus:outline-none focus:ring-2 focus:ring-zinc-500/40 focus:border-white/20" />
+          </label>
+          <label class="space-y-1 sm:col-span-2">
+            <span class="text-xs font-medium text-zinc-400">Phone</span>
+            <input placeholder="01012345678" formControlName="phone"
+              class="w-full rounded-md bg-zinc-900/60 border border-white/10 px-3 py-2 text-zinc-100 placeholder:text-zinc-500 shadow-inner shadow-black/40 focus:outline-none focus:ring-2 focus:ring-zinc-500/40 focus:border-white/20" />
+          </label>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="px-4 py-2 rounded-md bg-gradient-to-r from-zinc-700 via-zinc-600 to-zinc-500 text-white font-semibold shadow-lg shadow-black/50 hover:-translate-y-0.5 transition disabled:opacity-50" [disabled]="form.invalid || loading()">Save</button>
+          <a [routerLink]="['/profile']" class="px-4 py-2 rounded-md border border-white/10 text-zinc-200 hover:bg-white/5 transition">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

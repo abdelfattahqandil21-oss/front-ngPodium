@@ -1,0 +1,87 @@
+<div class="space-y-10">
+  @for (post of posts(); track post.id) {
+    <article
+      class="flex flex-col gap-6 border-b border-white/5 pb-10 last:border-0 last:pb-0 md:flex-row md:items-start"
+    >
+      <div class="flex-1 space-y-4">
+        <div class="flex items-center gap-3">
+          <img
+            [src]="getPostAuthorImage(post.userImg)"
+            [alt]="post.userName || 'NgPodium'"
+            class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#3f3f46] to-[#27272a] text-base font-semibold text-white"
+          />
+          <div>
+            <p class="text-sm font-semibold text-zinc-100">{{ post.userName || 'NgPodium' }}</p>
+            <p class="text-xs text-zinc-500">{{ post.createdAt | date : 'mediumDate' }}</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-2xl font-bold tracking-tight text-white">{{ post.header }}</h3>
+          <p class="text-sm leading-relaxed text-zinc-400">
+            {{ stripHtml(post.content) | slice : 0 : 220 }}{{ (stripHtml(post.content).length || 0) > 220 ? '…' : '' }}
+          </p>
+        </div>
+
+        <footer class="flex flex-wrap items-center gap-4 text-xs text-zinc-500">
+          <span>{{ post.createdAt | date : 'short' }}</span>
+          <div class="flex flex-wrap items-center gap-2">
+            @for (t of (post.tags || []); track t) {
+              <span
+                class="rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[11px] uppercase tracking-[0.18em] text-zinc-200"
+                >{{ t }}</span
+              >
+            }
+          </div>
+          <a
+            class="ml-auto inline-flex items-center gap-1 rounded-full border border-white/10 px-3 py-1 text-zinc-300 transition hover:border-white/40 hover:text-white"
+            [routerLink]="['/posts', post.slug]"
+          >
+            Read post
+            <i class="pi pi-arrow-right"></i>
+          </a>
+        </footer>
+      </div>
+
+      <div
+        class="aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#27272a] to-[#18181b] md:w-56"
+      >
+        <img
+          [src]="post.coverImg || '/assets/cover-placeholder.jpg'"
+          [alt]="post.header"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    </article>
+  }
+
+  <!-- Infinite scroll sentinel -->
+  <div
+    #infiniteSentinel
+    class="h-16 flex flex-col items-center justify-center text-zinc-400 text-sm select-none"
+  >
+    <!-- لا يوجد بوستات -->
+    @if (!loading() && posts().length === 0) {
+      <div class="flex items-center gap-2 text-zinc-400 animate-fade-in">
+        <i class="pi pi-inbox text-lg text-zinc-500"></i>
+        <span class="font-medium tracking-wide">No posts yet</span>
+      </div>
+    }
+
+    <!-- جاري التحميل -->
+    @else if (loading() && !done()) {
+      <div class="flex items-center gap-2 animate-pulse text-blue-500">
+        <i class="pi pi-spinner pi-spin text-lg"></i>
+        <span class="font-medium tracking-wide">Loading more posts...</span>
+      </div>
+    }
+
+    <!-- نهاية البوستات -->
+    @else if (done() && posts().length > 0) {
+      <div class="flex items-center gap-2 text-emerald-500">
+        <i class="pi pi-check-circle text-lg"></i>
+        <span class="font-semibold tracking-wide">You’ve reached the end</span>
+      </div>
+    }
+  </div>
+</div>

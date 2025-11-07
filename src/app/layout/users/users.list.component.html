@@ -1,0 +1,19 @@
+<section class="min-h-screen px-4 py-10" style="background: var(--app-background)">
+  <div class="mx-auto w-full max-w-3xl">
+    <div class="mb-5 flex items-center justify-between">
+      <h2 class="text-xl font-semibold text-white">Users</h2>
+      <a [routerLink]="['/profile']" class="text-sm px-3 py-1 rounded-md border border-white/10 text-zinc-200 hover:bg-white/5 transition">My Profile</a>
+    </div>
+
+    <div class="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-900/90 to-zinc-950/90 backdrop-blur-xl shadow-2xl shadow-black/50">
+        <div class="flex items-center gap-4 p-4 border-b border-white/5 last:border-0">
+          <img [ngSrc]="'/assets/avatar.png'" width="48" height="48" class="rounded-full border border-white/10" alt="Avatar" />
+          <div class="flex-1">
+            <div class="text-zinc-100 font-medium">name</div>
+            <div class="text-xs text-zinc-500">@username · email</div>
+          </div>
+          <span class="text-xs text-zinc-400">nickname</span>
+        </div>
+    </div>
+  </div>
+</section>

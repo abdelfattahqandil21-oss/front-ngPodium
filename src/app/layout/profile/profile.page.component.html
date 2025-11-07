@@ -1,0 +1,52 @@
+<section class="min-h-screen px-6 py-14" style="background: var(--app-background)">
+  <div class="mx-auto w-full max-w-2xl">
+    <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-zinc-900/90 to-zinc-950/90 backdrop-blur-xl p-8 shadow-2xl shadow-black/50">
+
+      @if (profile$ | async; as res) {
+        @if (res?.user) {
+          <!-- Profile Image Full Width -->
+          <div class="w-full mb-6 overflow-hidden rounded-lg relative h-72">
+            <img
+              [src]="getImageUrlWithCache(res.user?.imgProfile)"
+              class="object-cover w-full h-full border border-white/10 shadow-md transition-transform duration-500 ease-out will-change-transform hover:scale-95"
+              alt="Avatar"
+              decoding="async"
+            />
+          </div>
+
+          <!-- User Info -->
+          <div class="text-center mb-6">
+            <h1 class="text-2xl font-bold text-white">{{ res.user?.name }}</h1>
+            <p class="text-sm text-zinc-400">@{{ res.user?.username }} · {{ res.user?.email }}</p>
+          </div>
+
+          <!-- Edit Button -->
+          <div class="flex justify-center mb-6">
+            <a [routerLink]="['/profile','edit']" class="text-sm px-4 py-2 rounded-md border border-white/10 text-zinc-200 hover:bg-white/5 transition">
+              Edit Profile
+            </a>
+          </div>
+
+          <!-- Additional Details -->
+          <div class="grid gap-4 text-zinc-300 text-sm">
+            <div>
+              <span class="font-medium text-white">Nickname:</span> {{ res.user?.nickname || '-' }}
+            </div>
+            <div>
+              <span class="font-medium text-white">Phone:</span> {{ res.user?.phone || '-' }}
+            </div>
+          </div>
+        } @else {
+          <div class="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400 mb-4">
+            Failed to load profile
+          </div>
+        }
+      } @else {
+        <!-- Skeleton Loading -->
+        <div class="h-48 w-full animate-pulse rounded-lg bg-white/5 mb-6"></div>
+        <div class="h-6 w-48 mx-auto animate-pulse bg-white/5 mb-2"></div>
+        <div class="h-4 w-64 mx-auto animate-pulse bg-white/5"></div>
+      }
+    </div>
+  </div>
+</section>

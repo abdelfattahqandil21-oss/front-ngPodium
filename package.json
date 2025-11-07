@@ -1,0 +1,74 @@
+{
+  "name": "ng-podium",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --proxy-config proxy.conf.json",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "update:posts": "node tools/update-posts-json.mjs",
+    "watch:posts": "chokidar 'blog-jsons/new.json' -c 'npm run update:posts'"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^20.3.0",
+    "@angular/compiler": "^20.3.0",
+    "@angular/core": "^20.3.0",
+    "@angular/forms": "^20.3.0",
+    "@angular/platform-browser": "^20.3.0",
+    "@angular/router": "^20.3.0",
+    "@nestjs/mapped-types": "*",
+    "@primeuix/themes": "^1.2.5",
+    "@tailwindcss/postcss": "^4.1.16",
+    "@tiptap/core": "^3.10.2",
+    "@tiptap/extension-code-block-lowlight": "^3.10.2",
+    "@tiptap/extension-heading": "^3.10.2",
+    "@tiptap/extension-image": "^3.10.2",
+    "@tiptap/extension-link": "^3.10.2",
+    "@tiptap/starter-kit": "^3.10.2",
+    "@types/dompurify": "^3.2.0",
+    "dompurify": "^3.3.0",
+    "highlight.js": "^11.11.1",
+    "jwt-decode": "^4.0.0",
+    "lowlight": "2.3.0",
+    "marked": "^16.4.1",
+    "marked-highlight": "^2.2.2",
+    "ngx-quill": "^28.0.2",
+    "primeicons": "^7.0.0",
+    "primeng": "^20.2.0",
+    "quill": "^2.0.3",
+    "rxjs": "~7.8.0",
+    "serve": "^14.2.5",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.3.8",
+    "@angular/cli": "^20.3.8",
+    "@angular/compiler-cli": "^20.3.0",
+    "@types/jasmine": "~5.1.0",
+    "autoprefixer": "^10.4.21",
+    "chokidar-cli": "^3.0.0",
+    "jasmine-core": "~5.9.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.16",
+    "typescript": "~5.9.2"
+  }
+}
